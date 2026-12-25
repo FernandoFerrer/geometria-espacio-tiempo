@@ -114,7 +114,7 @@ function intervalo(dx,dt) {
   texto("answer",resultado);
   texto("kind",tipo);
   texto("quick-result",`Δs² = ${resultado} · ${tipo}`);
-  texto("explanation",`${posicion} La luz necesita ${fmt(luz)} s para cubrir la separación. Entre los sucesos transcurren ${fmt(tiempo)} s.`);
+  texto("explanation",`${posicion} La luz necesita ${fmt(luz)} s para cubrir la separación. El tiempo entre los sucesos es de ${fmt(tiempo)} s.`);
   texto("interpretation",lectura);
   comparar(luz,tiempo,"s");
   const donde = dx ? `a la ${dx>0 ? "derecha" : "izquierda"} de A` : "en el mismo lugar que A";
@@ -128,6 +128,7 @@ function intervalo(dx,dt) {
 function actualizar() {
   sincronizar();
   const puntos = estado[modo];
+  texto("zoom-points", `A (${fmt(puntos[0])}, ${fmt(puntos[1])})  ·  B (${fmt(puntos[2])}, ${fmt(puntos[3])})`);
   const dx = puntos[2]-puntos[0], dy = puntos[3]-puntos[1];
   const cuadrado = v => v < 0 ? "("+fmt(v)+")²" : fmt(v)+"²";
   const operacion = cuadrado(dx)+(esPlano() ? " + " : " − ")+cuadrado(dy);

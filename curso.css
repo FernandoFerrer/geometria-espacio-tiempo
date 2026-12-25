@@ -59,7 +59,7 @@ svg:not(#diagram) {
   stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
 }
 .wrap { width: min(91%,1440px); margin-inline: auto }
-.skip { position: fixed; z-index: 4; left: 10px; top: -100px; padding: 10px; background: var(--panel) }
+.skip { position: absolute; z-index: 4; left: 10px; top: -100px; padding: 10px; background: var(--panel) }
 .skip:focus { top: 10px }
 
 /* La imagen ocupa la cabecera completa y se funde con el laboratorio. */
@@ -105,9 +105,9 @@ details[open] .chevron { transform: rotate(180deg) }
 .eyebrow span { margin-inline: .62em }
 h1 {
   font: 400 clamp(58px,5.7vw,100px)/.93 var(--display);
-  letter-spacing: -.035em; margin: .14em 0 .22em -.026em; -webkit-text-stroke: .007em;
+  letter-spacing: -.016em; margin: .13em 0 .22em -.026em; -webkit-text-stroke: .007em;
 }
-h1 em { display: block; color: var(--ice); letter-spacing: -.045em }
+h1 em { display: block; color: var(--ice); letter-spacing: -.004em }
 .lead { font-size: clamp(17px,1.33vw,22px); line-height: 1.4; max-width: 27em; text-wrap: pretty }
 .modes,[role=tablist] { display: flex; align-items: stretch }
 .modes {
@@ -143,14 +143,15 @@ h2 { font-size: clamp(21px,1.65vw,27px); letter-spacing: -.02em; line-height: 1.
 #diagram [data-point] { cursor: grab; touch-action: none }
 #diagram.dragging,#diagram.dragging * { cursor: grabbing }
 #diagram text { pointer-events: none; paint-order: stroke; stroke: var(--panel); stroke-width: 3px; stroke-linejoin: round }
-#diagram .tick { font: 13px "DM Sans",sans-serif; fill: #b7c8e0 }
+#diagram .tick { font: 14px "DM Sans",sans-serif; fill: #b7c8e0 }
 #diagram .label { font: italic 19px var(--math); fill: #e2edff }
 #diagram .point-name { font: bold italic 21px var(--math) }
 .hint,#quick-result {
   display: flex; align-items: center; justify-content: center; gap: .6em;
   color: var(--muted); font-size: 15px; padding: 4px 8px 18px;
 }
-#quick-result { display: none; color: var(--ice); font-size: 17px; font-weight: 700 }
+.plot-foot { display: flex; justify-content: space-evenly; align-items: center; flex-wrap: wrap }
+#quick-result { color: var(--ice); font-size: 17px; font-weight: 700 }
 #coordinates,.examples { margin: 0 var(--pad) }
 .point { --point: var(--a); padding-block: clamp(14px,1.12vw,20px) }
 .point + .point { --point: var(--b); border-top: 1px solid var(--line) }
@@ -237,7 +238,19 @@ body:has(dialog[open]) { overflow: hidden }
 #zoom { border: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; border-radius: 0 }
 #zoom #plot { height: 100%; border: 0; border-radius: 0 }
 #zoom .chart { min-height: 130px }
-#zoom #quick-result { display: flex }
+#zoom-points { display: none }
+#zoom #zoom-points {
+  display: block; color: var(--muted); font-variant-numeric: tabular-nums;
+  text-align: center; padding: 4px 8px 18px; font-size: 16px;
+}
+#zoom .hint { display: none }
+@media (max-width: 670px) { #zoom #zoom-points { padding-bottom: 5px } }
+@media (min-width: 671px) and (max-width: 1260px) {
+  .space::before {
+    mask-image: linear-gradient(black 74%,transparent), linear-gradient(90deg, transparent 4%, #0005 39%, black 57%);
+    mask-composite: intersect;
+  }
+}
 @media (max-width: 1100px) {
   .wrap { width: 93% }
   .intro { min-height: 292px }
@@ -251,7 +264,7 @@ body:has(dialog[open]) { overflow: hidden }
 }
 @media (max-width: 850px) {
   .intro { min-height: 260px; padding-block: 22px }
-  .space::before { background-position: 63% center }
+  .space::before { background-position: 60% center }
   h1 { font-size: 6.7vw }
   .lead { font-size: 16px; max-width: 50% }
   .bar { height: 63px }
@@ -264,7 +277,8 @@ body:has(dialog[open]) { overflow: hidden }
   [role=tab] { gap: 8px }
   .lab { grid-template-columns: 1fr }
   .chart { min-height: clamp(310px,52vw,400px) }
-  #quick-result { display: flex }
+  .plot-foot { flex-direction: column }
+  .hint { padding-bottom: 6px }
   #coordinates { display: grid; grid-template-columns: 1fr 1fr; gap: 32px }
   .point + .point { border-top: 0 }
   .examples { display: flex; align-items: center; gap: 16px }
@@ -292,12 +306,12 @@ body:has(dialog[open]) { overflow: hidden }
   #help { padding-left: 10px; font-size: 17px }
   .menu { right: -34px }
   .space::before {
-    top: 62px; height: clamp(235px,59vw,300px);
-    background-position: 91% center; mask-image: linear-gradient(black 56%,transparent);
+    top: 62px; height: clamp(213px,55vw,300px);
+    background-position: 88% center; mask-image: linear-gradient(black 53%,transparent 93%);
   }
-  .intro { min-height: 0; padding-block: clamp(150px,40vw,216px) 18px }
+  .intro { min-height: 0; padding-block: clamp(178px,44vw,236px) 18px }
   .eyebrow { letter-spacing: .16em; font-size: 11px }
-  h1 { font-size: min(10.55vw,61px); line-height: .99; margin-block: .22em .32em; -webkit-text-stroke: .009em }
+  h1 { font-size: min(11.25vw,64px); line-height: .99; margin-block: .22em .32em; -webkit-text-stroke: .009em }
   .lead { font-size: 16px; max-width: 34em }
   .modes { font-size: 15px }
   [role=tablist] { gap: 6px; flex: 1 }
@@ -337,6 +351,7 @@ body:has(dialog[open]) { overflow: hidden }
 @media (max-width: 374px) {
   .brand img { width: 33px }
   .brand { font-size: 14px }
+  h1 { font-size: 11vw }
   [role=tab] { font-size: 14px; gap: 4px }
   .panel-heading h2 { font-size: 16px }
   .lead { font-size: 15px }
