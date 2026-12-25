@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030710">
+  <meta name="description" content="Explora la distancia euclídea y el intervalo de Minkowski. Mueve dos puntos, compara los tiempos y descubre qué nos dice el cono de luz.">
+  <title>Geometría del Espaciotiempo · Lección 1 · Fundamentos</title>
+  <link rel="icon" href="assets/malla.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/horizonte.webp" as="image">
+  <link rel="stylesheet" href="curso.css">
+  <script defer src="diagrama.js"></script>
+  <script defer src="fundamentos.js"></script>
+</head>
+<body>
+  <a class="skip" href="#laboratorio">Ir al laboratorio</a>
+  <div class="space">
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="./" aria-label="Geometría del Espaciotiempo, inicio">
+          <img alt="" src="assets/malla.svg" width="82" height="40">
+          <span>Geometría del Espaciotiempo</span>
+        </a>
+        <nav aria-label="Curso">
+          <details id="lessons">
+            <summary>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+              Lecciones
+              <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+            </summary>
+            <div class="menu">
+              <strong>01 · Fundamentos</strong>
+              <a href="#euclidea">Geometría euclídea</a>
+              <a href="#lorentziana">Geometría lorentziana</a>
+            </div>
+          </details>
+          <button id="help" type="button" aria-label="Guía" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 5 2.24c-1.25 1-2 1.16-2 2.76m0 3h.01" stroke-width="2"/></svg>
+            <span>Guía</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap intro">
+      <p class="eyebrow">Lección 01 <span>/</span> Fundamentos</p>
+      <h1>Un espacio. <em>Dos formas de medir.</em></h1>
+      <p class="lead">Mueve los puntos y descubre cómo cambia la forma de medir al pasar del espacio al espaciotiempo.</p>
+    </div>
+    <div class="wrap modes" id="laboratorio">
+      <div role="tablist" aria-label="Geometría">
+        <button id="euclidea" role="tab" aria-selected="true" aria-controls="workspace">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V2m-3 3 3-3 3 3M2 19h20m-3-3 3 3-3 3"/><circle cx="5" cy="19" r="1.5" fill="currentColor"/></svg>
+          <span>Geometría euclídea</span>
+        </button>
+        <button id="lorentziana" role="tab" aria-selected="false" aria-controls="workspace" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2h18L3 22h18Z"/></svg>
+          <span>Geometría lorentziana</span>
+        </button>
+      </div>
+      <button id="reset" type="button" aria-label="Restablecer" title="Restablecer valores iniciales">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2.1 7"/></svg>
+        <span>Restablecer</span>
+      </button>
+    </div>
+  </div>
+
+  <main class="wrap" id="workspace" role="tabpanel" aria-labelledby="euclidea">
+    <div class="lab">
+      <section id="plot" class="panel" aria-labelledby="plot-title">
+        <div class="panel-heading">
+          <h2 id="plot-title">Distancia entre dos puntos</h2>
+          <button type="button" id="expand" aria-label="Ampliar gráfico" title="Ampliar gráfico">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+          </button>
+        </div>
+        <div class="chart">
+          <svg id="diagram" role="img" aria-label="Plano cartesiano con dos puntos"></svg>
+        </div>
+        <div class="hint">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 13V4a1.6 1.6 0 0 1 3.2 0v7-4a1.6 1.6 0 0 1 3.2 0v4-2a1.6 1.6 0 0 1 3.2 0v3-1a1.6 1.6 0 0 1 3.2 0v5a6.1 6.1 0 0 1-6.1 6.1h-1.9a7 7 0 0 1-5.8-3.1l-3.3-5a1.7 1.7 0 0 1 2.6-2.1l1.7 1.7Z"/></svg>
+          Arrastra A o B para explorar
+        </div>
+        <div id="quick-result"></div>
+      </section>
+      <section id="settings" class="panel" aria-labelledby="controls-title">
+        <div class="panel-heading"><h2 id="controls-title">Coordenadas</h2></div>
+        <div id="coordinates"></div>
+        <div class="examples"><h3>Ejemplos</h3><div id="presets"></div></div>
+      </section>
+    </div>
+
+    <section class="panel results" aria-label="Cálculo en tiempo real">
+      <div>
+        <h3 id="metric-title">Distancia euclídea</h3>
+        <p id="metric"></p>
+      </div>
+      <div>
+        <h3>Sustitución</h3>
+        <p id="substitution"></p>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <h3 id="result-title">Resultado</h3>
+        <p><strong id="answer"></strong><span id="kind" hidden></span></p>
+      </div>
+    </section>
+
+    <section class="reading" aria-labelledby="question">
+      <h2 id="question">¿Puede la distancia ser negativa?</h2>
+      <div class="comparison">
+        <div>
+          <p id="explanation"></p>
+          <p id="interpretation"></p>
+        </div>
+        <div class="bars">
+          <div class="measure"><span id="measure1"></span><div><i id="bar1"></i></div><b id="value1"></b></div>
+          <div class="measure"><span id="measure2"></span><div><i id="bar2"></i></div><b id="value2"></b></div>
+        </div>
+      </div>
+      <div id="euclidean-story" class="notes">
+        <div>
+          <h3>Del triángulo al vector</h3>
+          <p>La flecha de A a B representa el vector <b>AB = B − A</b>. Los dos catetos del triángulo miden cuánto te desplazas en horizontal y en vertical. Con el teorema de Pitágoras calculas la longitud de la flecha, también llamada <b>norma del vector</b>.</p>
+        </div>
+        <div>
+          <h3>¿Y si una coordenada fuese el tiempo?</h3>
+          <p>Imagina que en A enciendes una linterna y que en B se activa un detector. Para saber si tu luz pudo activarlo, también necesitas saber cuánto tiempo pasó.</p>
+          <button class="next" type="button" data-go="lorentziana">Explorar el cono de luz <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div id="lorentz-story" hidden>
+        <div class="notes">
+          <div>
+            <h3>¿Qué es un suceso?</h3>
+            <p>Un suceso es algo que ocurre en un lugar y en un instante. Imagina que se enciende una linterna en A. El suceso B puede ser la activación de un detector.</p>
+            <p id="events"></p>
+            <p id="journey"></p>
+          </div>
+          <div>
+            <h3>¿Cómo se lee el cono de luz?</h3>
+            <p>El diagrama de Minkowski muestra una dimensión espacial y una temporal. Las diagonales que se cruzan en A representan la luz. Delimitan los sucesos que pueden recibir una señal de A en el futuro o enviársela desde el pasado.</p>
+            <ul>
+              <li><b>Dentro (Δs² &lt; 0).</b> Una señal más lenta que la luz puede conectar los sucesos.</li>
+              <li><b>En la frontera (Δs² = 0).</b> Si son distintos, solo una señal a la velocidad de la luz llega a tiempo.</li>
+              <li><b>Fuera (Δs² &gt; 0).</b> Ni la luz llega a tiempo.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="units">
+          <h3>¿Por qué las diagonales forman 45°?</h3>
+          <p>La luz viaja en el vacío a <b>c = 299 792 458 m/s</b>. En un segundo recorre un segundo-luz (sl), es decir, 299 792,458 km. Con estas unidades, c = 1 sl/s. Por cada segundo que subes en el gráfico, la luz avanza una unidad a la derecha o a la izquierda.</p>
+          <p>Multiplicamos la diferencia de tiempo por c para expresarla como una longitud. Usamos el signo menos para la parte temporal del intervalo. Por eso el valor de Δs² puede ser negativo.</p>
+          <button class="next" type="button" data-go="euclidea">Volver a la geometría euclídea <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap"><span>Geometría del Espaciotiempo</span><a href="#laboratorio">Volver al laboratorio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></footer>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="panel-heading">
+      <h2 id="guide-title">Guía del laboratorio</h2>
+      <button type="button" data-close aria-label="Cerrar guía"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+    </div>
+    <div class="guide-body">
+      <h3>1. Mueve los puntos</h3>
+      <p>Arrastra A o B, usa las barras o escribe sus coordenadas. Cada eje admite valores entre −5 y 5 en pasos de 0,25. Puedes usar las flechas del teclado en los controles.</p>
+      <h3>2. Comprueba la distancia</h3>
+      <p>Elige «Triángulo 3–4–5». Avanza 4 m en horizontal y 3 m en vertical. ¿Cuánto mide el trayecto directo? Junta los puntos y observa qué cambia.</p>
+      <h3>3. Añade el tiempo</h3>
+      <p>En «Geometría lorentziana», sitúa B en el borde del cono. Después mueve B hacia dentro y hacia fuera. Compara el tiempo disponible con el que necesita la luz.</p>
+      <p>El botón de ampliación abre el gráfico a pantalla completa. «Restablecer» recupera los valores iniciales de la geometría activa.</p>
+      <button class="next" type="button" data-close>Volver a la lección <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+    </div>
+  </dialog>
+  <dialog id="zoom" aria-labelledby="plot-title"></dialog>
+  <noscript>Activa JavaScript para mover los puntos y calcular la distancia.</noscript>
+</body>
+</html>
